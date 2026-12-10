@@ -1,54 +1,57 @@
-# Sistem Manajemen & Presensi Kepegawaian/Mahasiswa
+# Sistem Manajemen Presensi & Kepegawaian (Attendance & Personnel Management System)
 
-Aplikasi web berbasis Laravel untuk pengelolaan data personal (mahasiswa & pegawai), penjadwalan QR Code, pencatatan presensi, pengajuan izin/sakit (leave requests), serta rekapitulasi laporan.
+**Identitas Pembuat:**
+- **Nama:** Putri Deby Prashanda
+- **NIM:** 231011401833
+- **Kelas:** 07TPLP022
 
-## Persyaratan Sistem
+## 1. Deskripsi dan Tujuan Aplikasi
+Aplikasi ini adalah sistem manajemen terpadu berbasis web yang dirancang untuk mengelola data personal (mahasiswa dan pegawai), penjadwalan presensi dengan QR Code, pencatatan absensi harian, pengajuan izin/sakit (leave requests), serta rekapitulasi laporan presensi secara akurat. Tujuan utamanya adalah mendigitalisasi proses absensi dan administrasi akademik/kepegawaian secara transparan dan efisien.
+
+## 2. Teknologi yang Digunakan
+- **Framework:** Laravel 12 (PHP >= 8.2)
+- **Database:** SQLite / MySQL / MariaDB
+- **Frontend:** Blade Templates, Tailwind CSS / CSS
+- **Authentication:** Laravel Auth (Session-based with role checks and account activation)
+
+## 3. Fitur Utama
+- **Autentikasi & Manajemen Akun:** Login berbasis role (`admin`, `Pegawai`, `Mahasiswa`) dengan validasi status aktif (`is_active`).
+- **Manajemen Data Person (People):** Pengelolaan data master pegawai dan mahasiswa (NIP/NIM, departemen, kategori).
+- **Penjadwalan & QR Code:** Pembuatan jadwal presensi harian/mingguan yang dilengkapi dengan token QR Code unik.
+- **Pencatatan Presensi (Attendances):** Absensi harian dengan status (Hadir, Izin, Sakit, Alpa) dan waktu check-in/check-out.
+- **Pengajuan Izin/Sakit (Leave Requests):** Fitur pengajuan permohonan izin atau sakit oleh pegawai/mahasiswa beserta status persetujuan.
+- **Rekapitulasi Laporan (Reports):** Rekapitulasi data kehadiran untuk keperluan evaluasi administrasi.
+
+## 4. Persyaratan Instalasi
 - **PHP** >= 8.2
 - **Composer**
 - **Node.js & NPM**
-- Ekstensi PHP: `Ctype`, `DOM`, `Fileinfo`, `Filter`, `Hash`, `Mbstring`, `OpenSSL`, `Pcre`, `PDO`, `Session`, `Tokenizer`, `XML`, `PDO_SQLite` (untuk SQLite) atau `PDO_MySQL` (untuk MySQL).
+- Ekstensi PHP: `Ctype`, `DOM`, `Fileinfo`, `Filter`, `Hash`, `Mbstring`, `OpenSSL`, `Pcre`, `PDO`, `Session`, `Tokenizer`, `XML`.
 
----
+## 5. Langkah Instalasi dari Awal
+1. **Clone atau Ekstrak Projek:**
+   Pastikan folder projek berada di direktori kerja lokal Anda (tanpa folder `vendor` dan file `.env`).
+2. **Install Dependensi PHP:**
+   ```bash
+   composer install
+   ```
+3. **Konfigurasi Environment:**
+   Salin file `.env.example` menjadi `.env`:
+   - Windows (CMD/PowerShell): `copy .env.example .env`
+   - Linux/macOS: `cp .env.example .env`
+4. **Generate Application Key:**
+   ```bash
+   php artisan key:generate
+   ```
 
-## Panduan Instalasi & Menjalankan Aplikasi
-
-Ikuti langkah-langkah di bawah ini untuk menjalankan aplikasi di komputer manapun (Windows / Linux / macOS) tanpa bergantung pada lokasi folder tertentu:
-
-### 1. Clone atau Salin Projek
-Pastikan projek berada di direktori kerja Anda (misal: `C:\projects\kepegawaian` di Windows atau `/var/www/html/kepegawaian` di Linux).
-
-### 2. Install Dependensi PHP
-Buka terminal pada root direktori projek, lalu jalankan:
-```bash
-composer install
-```
-
-### 3. Konfigurasi Environment (`.env`)
-Salin file `.env.example` menjadi `.env`:
-- **Windows (Command Prompt / PowerShell):**
-  ```cmd
-  copy .env.example .env
-  ```
-- **Linux / macOS:**
-  ```bash
-  cp .env.example .env
-  ```
-
-### 4. Generate Application Key
-```bash
-php artisan key:generate
-```
-
-### 5. Konfigurasi Database
-Aplikasi mendukung **SQLite** (default) maupun **MySQL / MariaDB**.
-- **Menggunakan SQLite (Default / Tanpa Setup MySQL):**
-  Pastikan file database SQLite kosong tersedia di `database/database.sqlite`. Di `.env`:
+## 6. Konfigurasi Database (SQLite & MySQL)
+Aplikasi mendukung dua jenis database yang dapat diatur pada file `.env`:
+- **SQLite (Default):**
   ```env
   DB_CONNECTION=sqlite
   # DB_DATABASE=database/database.sqlite
   ```
-- **Menggunakan MySQL / MariaDB:**
-  Buat database baru di MySQL, lalu sesuaikan parameter berikut di `.env`:
+- **MySQL / MariaDB:**
   ```env
   DB_CONNECTION=mysql
   DB_HOST=127.0.0.1
@@ -58,34 +61,38 @@ Aplikasi mendukung **SQLite** (default) maupun **MySQL / MariaDB**.
   DB_PASSWORD=password_anda
   ```
 
-### 6. Konfigurasi Akun Administrator (Opsional untuk Seeder)
-Pada file `.env`, Anda dapat menentukan kredensial admin awal yang akan dibuat secara otomatis saat seeding:
-```env
-ADMIN_NAME=Administrator
-ADMIN_EMAIL=admin@example.com
-ADMIN_PASSWORD=password_rahasia_anda
-```
-
-### 7. Jalankan Migrasi dan Seeder
-Jalankan perintah berikut untuk membuat tabel database dan mengisi data awal:
+## 7. Migration dan Seeder
+Jalankan migrasi database dan pengisian data demo (seeder) dengan perintah:
 ```bash
 php artisan migrate --seed
 ```
+*(Perintah ini akan membuat seluruh tabel yang diperlukan serta memasukkan akun demonstrasi secara otomatis).*
 
-### 8. Hubungkan Storage (Storage Link)
-Untuk memastikan file yang diunggah dapat diakses publik melalui web:
-```bash
-php artisan storage:link
-```
+## 8. Storage Link & Frontend Build
+- Hubungkan storage untuk akses file publik:
+  ```bash
+  php artisan storage:link
+  ```
+- Install dan build aset frontend:
+  ```bash
+  npm install
+  npm run build
+  ```
 
-### 9. Install & Build Frontend Assets (Node.js)
-```bash
-npm install
-npm run build
-```
+## 9. Informasi Akun Demonstrasi
+Seeder otomatis menyediakan akun demo berikut untuk pengujian tiap role. 
 
-### 10. Jalankan Server Lokal
+> **Peringatan Akademik:** Kredensial di bawah ini khusus untuk keperluan pengujian lokal/akademik. Wajib diganti sebelum deployment ke server produksi.
+
+| Role | Email Login | Password Demo | Keterangan |
+| :--- | :--- | :--- | :--- |
+| **Admin** | `admin@example.com` | `password123` | Akses penuh dashboard administrasi, rekap, dan manajemen data. |
+| **Pegawai** | `pegawai@example.com` | `password123` | Akses dashboard pegawai, presensi, dan pengajuan izin. |
+| **Mahasiswa** | `mahasiswa@example.com` | `password123` | Akses dashboard mahasiswa, presensi QR, dan pengajuan izin. |
+
+## 10. Cara Menjalankan Aplikasi
+Jalankan server pengembangan lokal menggunakan Artisan:
 ```bash
 php artisan serve
 ```
-Akses aplikasi melalui browser di `http://127.0.0.1:8000`.
+Buka browser dan akses URL yang tertera (biasanya `http://127.0.0.1:8000`), lalu login menggunakan salah satu akun demonstrasi di atas.
